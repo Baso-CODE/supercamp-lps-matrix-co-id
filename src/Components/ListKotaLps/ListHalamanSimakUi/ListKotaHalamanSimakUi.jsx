@@ -7,19 +7,15 @@ const ListKotaHalamanSimakUi = () => {
   const [kota, setKota] = useState([]);
 
   useEffect(() => {
-    fetchKota();
-  }, []);
-
-  const fetchKota = () => {
     fetch("https://apilps.edusmart-indonesia.com/kota")
       .then((res) => res.json())
       .then((data) => {
         setKota(data.data);
       });
-  };
+  }, []);
   return (
     <div className="container-all-tab-lps">
-      <h1 className="title-jangkauan-daerah">Jangkauan Seluruh Indonesia</h1>
+      <h2 className="title-jangkauan-daerah was-h1">Jangkauan Seluruh Indonesia</h2>
       <Tab title="WILAYAH">
         <div className="parent-list-kota-lps">
           {kota.map((item, index) => (

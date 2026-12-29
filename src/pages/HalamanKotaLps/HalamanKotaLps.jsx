@@ -24,6 +24,7 @@ import TutorLpsSc from "../../Components/TutorLpsSc/TutorLpsSc";
 import VenueScLps from "../../Components/VenueScLps/VenueScLps";
 import VideoScLps from "../../Components/VideoScLps/VideoScLps";
 import WaktuPelaksanaanSc from "../../Components/WaktuPelaksanaanSc/WaktuPelaksanaanSc";
+import { jsonLdString } from "../../helper/security/jsonLd";
 import { DOMAIN } from "../../utils/domain";
 import formatNamaWilayah from "../../utils/formatNamaWilayah";
 import "./HalamanKotaLps.css";
@@ -150,7 +151,7 @@ const HalamanKotaLps = () => {
         {/* JSON-LD STRUCTURED DATA */}
         {/* ===================================== */}
         <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
+          {jsonLdString(structuredData)}
         </script>
       </Helmet>
 

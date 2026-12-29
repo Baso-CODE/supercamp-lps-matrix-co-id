@@ -7,7 +7,7 @@ import {
   faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import "./Registrasi.css";
 
@@ -110,7 +110,7 @@ const createWhatsappLink = (data, cs) => {
     `*Program Pilihan:* ${data.program}`,
     `*Target Jurusan & PTN:* ${data.target || "Belum menentukan"}`,
     "",
-    `*Sumber Pendaftaran:* ${WEBSITE_URL}registrasi`,
+    `*Sumber Pendaftaran:* ${WEBSITE_URL}/registrasi`,
     "",
     "Mohon informasi mengenai proses pendaftaran selanjutnya. Terima kasih.",
   ].join("\n");
@@ -119,13 +119,9 @@ const createWhatsappLink = (data, cs) => {
 };
 
 export const Registrasi = () => {
-  const [rotation, setRotation] = useState(null);
+  const [rotation, setRotation] = useState(getRotationIndex);
   const [lastSubmission, setLastSubmission] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    setRotation(getRotationIndex());
-  }, []);
 
   const activeCS = rotation !== null ? customerServices[rotation] : null;
 
@@ -187,7 +183,7 @@ export const Registrasi = () => {
           content="Daftar program Supercamp Matrix UTBK SNBT 2027, persiapan masuk Kedokteran dan PTN favorit, Privat Priority, Reguler, serta Online Class. Konsultasi langsung melalui WhatsApp."
         />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={`${WEBSITE_URL}registrasi`} />
+        <link rel="canonical" href={`${WEBSITE_URL}/registrasi`} />
       </Helmet>
 
       <main className="sc-registration">
