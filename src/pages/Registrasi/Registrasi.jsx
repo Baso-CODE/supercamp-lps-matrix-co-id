@@ -110,7 +110,7 @@ const createWhatsappLink = (data, cs) => {
     `*Program Pilihan:* ${data.program}`,
     `*Target Jurusan & PTN:* ${data.target || "Belum menentukan"}`,
     "",
-    `*Sumber Pendaftaran:* ${WEBSITE_URL}registrasi`,
+    `*Sumber Pendaftaran:* ${WEBSITE_URL}/registrasi`,
     "",
     "Mohon informasi mengenai proses pendaftaran selanjutnya. Terima kasih.",
   ].join("\n");
@@ -183,7 +183,7 @@ export const Registrasi = () => {
           content="Daftar program Supercamp Matrix UTBK SNBT 2027, persiapan masuk Kedokteran dan PTN favorit, Privat Priority, Reguler, serta Online Class. Konsultasi langsung melalui WhatsApp."
         />
         <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={`${WEBSITE_URL}registrasi`} />
+        <link rel="canonical" href={`${WEBSITE_URL}/registrasi`} />
       </Helmet>
 
       <main className="sc-registration">
